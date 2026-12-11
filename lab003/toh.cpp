@@ -1,16 +1,20 @@
 #include <iostream>
 using namespace std;
 
-void towerOfHanoi(int disks, char source, char auxiliary, char destination) {
-	if (disks <= 0) return;
-	if (disks == 1) {
-		cout << "Move disk 1 from " << source << " to " << destination << endl;
-		return;
+int towerOfHanoi(int n, char source, char auxiliary, char destination) {
+	static int count=0;
+	if (n <= 0) return count;
+	if (n == 1) {
+		cout << "Move disk " << n << " from " << source << " to " << destination << endl;
+		count++;
+		return count;
 	}
 
-	towerOfHanoi(disks - 1, source, destination, auxiliary);
-	cout << "Move disk " << disks << " from " << source << " to " << destination << endl;
-	towerOfHanoi(disks - 1, auxiliary, source, destination);
+	towerOfHanoi(n - 1, source, destination, auxiliary);
+	count++;
+	cout << "Move disk " << n << " from " << source << " to " << destination << endl;
+	towerOfHanoi(n - 1, auxiliary, source, destination);
+	return count;
 }
 
 int main() {
@@ -23,6 +27,7 @@ int main() {
 		return 1;
 	}
 
-	towerOfHanoi(disks, 'A', 'B', 'C');
+	int count = towerOfHanoi(disks, 'A', 'B', 'C');
+	cout << "Total moves: " << count << endl;
 	return 0;
 }
