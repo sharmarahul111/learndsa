@@ -1,0 +1,55 @@
+# Build output
+/build/
+/dist/
+/bin/
+/out/
+
+# Compiled object files
+*.o
+*.obj
+*.ko
+*.lo
+*.slo
+
+# Precompiled headers
+*.gch
+*.pch
+
+# Compiled executables and libraries
+*.exe
+*.out
+*.app
+*.dll
+*.dylib
+*.so
+*.so.*
+*.a
+*.lib
+
+# Debug and profiling output
+*.dSYM/
+*.idb
+*.pdb
+*.gcda
+*.gcno
+*.gcov
+
+# IDE and editor files
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+Makefile
+
+# OS metadata
+.DS_Store
+Thumbs.db
